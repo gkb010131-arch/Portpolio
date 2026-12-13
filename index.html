@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gurukiran R Badiger – Full-Stack Developer</title>
+<meta name="claude:search" content="Personal portfolio of a full-stack developer from Hubballi, India. Visitors read about his internship at Bharat Electronics Limited, his MERN and satellite-imagery projects, skills and contact details. The hero shows an animated four-level approval pipeline. Light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--surface:#fff;--ink:#14213d;--muted:#55627a;--line:#d3dbe6;--accent:#e08a12;--teal:#17807f;--on-accent:#14213d;
+--hf:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--bf:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1830;--surface:#16213e;--ink:#eaf0fb;--muted:#9fb0cc;--line:#2a3a5e;--accent:#f4a93b;--teal:#4fc3c1}}
+:root[data-theme="dark"]{--bg:#0f1830;--surface:#16213e;--ink:#eaf0fb;--muted:#9fb0cc;--line:#2a3a5e;--accent:#f4a93b;--teal:#4fc3c1}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.4rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+header.top b{font-family:var(--hf);font-size:1.15rem}
+nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+#theme{margin-left:1.2rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:.3rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+.hero{padding:3.5rem 0 3rem;position:relative}
+#gl{position:absolute;right:-2%;top:.5rem;width:46%;height:400px;z-index:0;pointer-events:none}
+.hero>*:not(canvas){position:relative;z-index:1}
+h1{font-family:var(--hf);font-weight:800;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1;margin:0 0 1rem;letter-spacing:-.03em}
+.role{font-size:1.3rem;color:var(--muted);margin:0 0 1.8rem;max-width:34rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .2s}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{transform:translateY(-3px)}
+.pipe{margin-top:3.2rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.4rem 1.2rem}
+.track{position:relative;display:flex;justify-content:space-between;padding:0 1rem}
+.track::before,.fill{content:"";position:absolute;left:2rem;right:2rem;top:22px;height:4px;border-radius:4px;background:var(--line)}
+.fill{right:auto;width:0;background:var(--teal);transition:width .9s ease}
+.node{position:relative;z-index:1;text-align:center;width:5.5rem}
+.dot{width:48px;height:48px;border-radius:50%;margin:0 auto .5rem;background:var(--surface);border:3px solid var(--line);display:grid;place-items:center;font-family:var(--hf);font-weight:800;transition:all .5s}
+.node.on .dot{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.12)}
+.node.on span{color:var(--ink)}
+.node span{font-size:.9rem;color:var(--muted);font-weight:500;transition:color .5s}
+.stamp{margin:1rem 0 0;text-align:center;font-weight:600;color:var(--teal);min-height:1.6rem;opacity:0;transition:opacity .5s}
+.stamp.show{opacity:1}
+.cap{margin:.4rem 0 0;text-align:center;color:var(--muted);font-size:.95rem}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--hf);font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 1.4rem;letter-spacing:-.02em}
+p{max-width:44rem}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.6rem}
+.job h3,.proj h3{font-family:var(--hf);margin:0 0 .2rem;font-size:1.35rem}
+.meta{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
+ul{padding-left:1.2rem;margin:0}li{margin:.45rem 0;max-width:46rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;transition:transform .15s ease-out,border-color .25s,box-shadow .25s;will-change:transform}
+.proj:hover{border-color:var(--accent);box-shadow:0 18px 40px rgba(20,33,61,.18)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.skills h3{font-size:1rem;margin:0 0 .6rem;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips i{font-style:normal;padding:.3rem .8rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.95rem;transition:background .2s,color .2s,transform .2s;cursor:default}
+.chips i:hover{background:var(--accent);color:var(--on-accent);transform:scale(1.08)}
+.win{display:flex;gap:1rem;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:14px;padding:1.2rem 1.5rem;font-weight:600;margin-top:1.4rem}
+.win b{font-size:2rem}
+.contact a.big{font-family:var(--hf);font-size:clamp(1.3rem,4.5vw,2.4rem);font-weight:800;text-decoration-thickness:3px;text-decoration-color:var(--accent);word-break:break-all}
+nav a{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 3px no-repeat;padding-bottom:3px;transition:background-size .3s,color .2s}
+nav a:hover{color:var(--ink);background-size:100% 3px}
+header.top b{display:inline-block;transition:transform .3s,color .3s;cursor:default}
+header.top b:hover{transform:rotate(-10deg) scale(1.2);color:var(--accent)}
+#theme{transition:background .2s,color .2s,border-color .2s}
+#theme:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn{transition:transform .18s,box-shadow .18s,background .2s,color .2s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(0,0);box-shadow:none}
+.btn:not(.main):hover{background:var(--ink);color:var(--bg)}
+.node:hover .dot{transform:scale(1.2);border-color:var(--accent)}
+.node:hover span{color:var(--ink)}
+.pipe{transition:border-color .3s,box-shadow .3s}
+.pipe:hover{border-color:var(--teal);box-shadow:0 14px 34px rgba(23,128,127,.18)}
+.job{transition:transform .25s,border-color .25s,box-shadow .25s}
+.job:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 14px 30px rgba(20,33,61,.14)}
+.job li,#education li{transition:transform .2s,color .2s}
+.job li:hover,#education li:hover{transform:translateX(8px);color:var(--teal)}
+.proj h3{transition:color .25s}
+.proj:hover h3{color:var(--teal)}
+.win{transition:transform .25s}
+.win:hover{transform:scale(1.02) rotate(-.6deg)}
+.win b{display:inline-block;transition:transform .5s}
+.win:hover b{transform:rotate(360deg) scale(1.25)}
+.contact a{transition:color .2s,text-decoration-color .2s}
+.contact a:hover{color:var(--teal)}
+.contact a.big:hover{text-decoration-color:var(--teal)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+h1{background:linear-gradient(90deg,var(--ink),var(--teal),var(--accent),var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sh 9s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+.typed{font-family:var(--hf);font-weight:500;font-size:1.5rem;margin:-.6rem 0 1.8rem;min-height:2.2rem}
+.typed b{color:var(--teal)}
+.caret{display:inline-block;width:3px;height:1.2em;background:var(--accent);margin-left:3px;vertical-align:-.2em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--accent));z-index:50}
+#glow{position:fixed;left:0;top:0;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);filter:blur(30px);opacity:0;pointer-events:none;z-index:-1;transition:opacity .5s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;padding:1rem 0 3rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem;text-align:center;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-5px);border-color:var(--accent)}
+.stat strong{display:block;font-family:var(--hf);font-size:3.2rem;line-height:1;color:var(--teal)}
+.stat span{color:var(--muted);font-size:.95rem}
+.sk{grid-column:1/-1}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+.tab{font:inherit;font-size:.95rem;padding:.45rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--accent)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sk .chips i{font-size:1.05rem;padding:.45rem 1rem;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
+.tech{margin-top:1rem}
+@media (prefers-reduced-motion:reduce){h1,.caret,.sk .chips i{animation:none}}
+@media (max-width:600px){#gl{width:85%;right:-15%;opacity:.35}nav a{display:none}.node{width:4rem}.node span{font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1),visibility 0s .9s;animation:lfail .01s 6s forwards}
+#loader.done{transform:translateY(-100%);visibility:hidden}
+@keyframes lfail{to{visibility:hidden;opacity:0}}
+.ld{text-align:center}
+.ring{position:relative;width:120px;height:120px;margin:0 auto 1.2rem}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hf);font-weight:800;font-size:1.9rem;animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);color:var(--accent)}}
+.ld p{margin:0 auto;text-align:center;color:var(--muted);font-size:.95rem}
+#pct{font-family:var(--hf);font-weight:800;font-size:1.3rem;color:var(--ink)!important;margin-top:.2rem!important}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading portfolio"><div class="ld"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fg" id="lfg" cx="60" cy="60" r="50"/></svg><b>GK</b></div><p id="pct">0%</p><p>Loading Gurukiran’s portfolio</p></div></div>
+<div id="fx-root"></div>
+<div class="wrap">
+<header class="top"><b>GK</b><nav><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch light or dark theme">Theme</button></nav></header>
+
+<main>
+<div class="hero">
+<canvas id="gl" aria-hidden="true"></canvas>
+<h1>Gurukiran R Badiger</h1>
+<p class="role">Full-stack developer in Hubballi. I build web apps with React, Node.js and PostgreSQL, from login and roles to approvals and documents.</p>
+<p class="typed" aria-hidden="true"><span id="typed-root"></span></p>
+<div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+
+<div class="pipe" aria-label="Animation of a four-level project approval workflow">
+<div class="track"><div class="fill" id="fill"></div>
+<div class="node"><div class="dot">1</div><span>Level 1</span></div>
+<div class="node"><div class="dot">2</div><span>Level 2</span></div>
+<div class="node"><div class="dot">3</div><span>Level 3</span></div>
+<div class="node"><div class="dot">4</div><span>Level 4</span></div></div>
+<p class="stamp" id="stamp">Project approved</p>
+<p class="cap">The 4-level approval workflow I built at Bharat Electronics Limited.</p>
+</div>
+</div>
+
+<div id="stats-root"></div>
+<section id="work"><h2>Experience</h2>
+<div class="job"><h3>Software Developer Intern, Bharat Electronics Limited (BEL)</h3>
+<p class="meta">February 2026 to May 2026. Unified Project Repository and Management Platform.</p>
+<ul>
+<li>Developed 3 major modules of a full-stack project management platform with React.js, Node.js, Express.js, PostgreSQL and Prisma ORM.</li>
+<li>Implemented JWT authentication and role-based access control for 3 user roles.</li>
+<li>Built a 4-level project approval workflow for structured reviews and authorization.</li>
+<li>Added document and file management, versioning and activity logging for tracking and collaboration.</li>
+<li>Implemented notifications for project activity and approval updates.</li>
+</ul></div></section>
+
+<section id="projects"><h2>Projects</h2>
+<div class="grid" id="proj-root">
+<article class="proj"><h3>Sentiment Analysis on Product Reviews</h3><p class="meta">Major project, September 2025 to January 2026</p>
+<p>A MERN stack app that reads customer product reviews and classifies each one as positive, negative or neutral. I connected the frontend and backend so review text is processed and the results show on screen, and tested the workflow with 10 reviews.</p></article>
+<article class="proj"><h3>SAR Satellite Image Extraction and Change Detection</h3><p class="meta">Hackathon project, February 2025 to May 2025</p>
+<p>An API-driven workflow in Python and Google Earth Engine that pulls Sentinel-1 and CartoSat radar imagery through Google Colab and Bhoonidhi. MATLAB image processing then compares images over time to detect changes across land and infrastructure.</p></article>
+</div>
+<div class="win"><b>1st</b><span>Prize at the hackathon at NIT Arunachal Pradesh Tech Fest.</span></div>
+</section>
+
+<section id="skills"><h2>Skills</h2>
+<div class="skills" id="skills-root">
+<div><h3>Languages</h3><div class="chips"><i>JavaScript</i><i>Python</i><i>Java</i><i>C</i><i>C++</i></div></div>
+<div><h3>Frontend</h3><div class="chips"><i>HTML</i><i>CSS</i><i>React.js</i></div></div>
+<div><h3>Backend</h3><div class="chips"><i>Node.js</i><i>Express.js</i><i>REST APIs</i></div></div>
+<div><h3>Databases</h3><div class="chips"><i>PostgreSQL</i><i>MongoDB</i><i>Prisma</i></div></div>
+<div><h3>Tools</h3><div class="chips"><i>Git</i><i>GitHub</i><i>Postman</i><i>Google Colab</i><i>MATLAB</i></div></div>
+<div><h3>Core concepts</h3><div class="chips"><i>Data structures and algorithms</i><i>OOP</i></div></div>
+</div></section>
+
+<section id="education"><h2>Education</h2>
+<ul>
+<li><b>Bachelor of Computer Applications</b>, KLE Technological University, Hubballi. 2022 to 2026. CGPA 6.68.</li>
+<li><b>Pre-University, Science (PCMB)</b>, Chetan PU Science College. 2020 to 2022. 51%.</li>
+</ul></section>
+
+<section id="contact" class="contact"><h2>Let’s work together</h2>
+<p>I’m looking for software developer roles where I can keep building reliable products. Send me an email or call.</p>
+<p><a class="big" href="mailto:gkbadiger0508@gmail.com">gkbadiger0508@gmail.com</a></p>
+<p><a href="tel:+919480281558">+91 9480281558</a>, Hubballi, Karnataka</p>
+</section>
+</main>
+<footer>© 2026 Gurukiran R Badiger</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var nodes=document.querySelectorAll('.node'),fill=document.getElementById('fill'),stamp=document.getElementById('stamp');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(n){
+  nodes.forEach(function(el,i){el.classList.toggle('on',i<n)});
+  var track=fill.parentNode.clientWidth-64;
+  fill.style.width=(n<=1?0:(n-1)/3*track)+'px';
+  stamp.classList.toggle('show',n===4);
+}
+var step=0;
+if(reduce){step=4;set(4)}else{set(0);setInterval(function(){step=(step+1)%6;set(Math.min(step,4))},1100)}
+window.addEventListener('resize',function(){set(Math.min(step,4))});
+
+var cards=document.querySelectorAll('.proj');
+if(!reduce)cards.forEach(function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)'});
+  c.addEventListener('pointerleave',function(){c.style.transform=''});
+});
+
+var cv=document.getElementById('gl');
+try{
+if(window.THREE&&cv){
+  var R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=7;
+  var g=new THREE.Group();S.add(g);
+  var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.5,.45,120,16),new THREE.MeshBasicMaterial({color:0x17a5a3,wireframe:true}));
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,0),new THREE.MeshBasicMaterial({color:0xf4a93b,wireframe:true}));
+  g.add(knot);g.add(core);
+  var cubes=[];
+  for(var i=0;i<6;i++){var m=new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshBasicMaterial({color:0xf4a93b}));cubes.push(m);g.add(m)}
+  var size=function(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+  size();window.addEventListener('resize',size);
+  var mx=0,my=0;
+  window.addEventListener('pointermove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5});
+  var frame=function(t){
+    t*=.001;
+    knot.rotation.x=t*.3;knot.rotation.y=t*.4;core.rotation.x=-t*.6;core.rotation.y=t*.5;
+    cubes.forEach(function(m,i){var a=t*.7+i*Math.PI/3;m.position.set(Math.cos(a)*2.6,Math.sin(a*1.3)*1.2,Math.sin(a)*2.6);m.rotation.x=t+i;m.rotation.y=t*1.2});
+    g.rotation.y+=(mx*1.4-g.rotation.y)*.05;g.rotation.x+=(my*1.0-g.rotation.x)*.05;
+    R.render(S,C);
+    if(!reduce)requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+}catch(err){if(cv)cv.style.display='none'}
+var btn=document.getElementById('theme'),root=document.documentElement;
+btn.addEventListener('click',function(){
+  var dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0f1830';
+  root.setAttribute('data-theme',dark?'light':'dark');
+});
+})();
+</script>
+<script>
+(function(){
+var L=document.getElementById('loader');if(!L)return;
+var fg=document.getElementById('lfg'),pct=document.getElementById('pct');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var loaded=document.readyState==='complete',start=Date.now(),min=reduce?200:1500,p=0;
+window.addEventListener('load',function(){loaded=true});
+var iv=setInterval(function(){
+  var target=Math.min(loaded?100:90,(Date.now()-start)/min*100);
+  p=Math.min(target,p+Math.max(.8,(target-p)*.12));
+  fg.style.strokeDashoffset=314*(1-p/100);
+  pct.textContent=Math.round(p)+'%';
+  if(p>=100){
+    clearInterval(iv);
+    setTimeout(function(){L.classList.add('done');setTimeout(function(){L.remove()},1100)},250);
+  }
+},30);
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+(function(){
+if(!window.React||!window.ReactDOM||!window.htm)return;
+var R=React,html=htm.bind(R.createElement),u=R.useState,ef=R.useEffect,rf=R.useRef;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mount(id,C){var el=document.getElementById(id);if(el)ReactDOM.createRoot(el).render(R.createElement(C))}
+
+var W=['full-stack developer','React and Node.js builder','hackathon winner','problem solver'];
+function Typed(){
+  var a=u(0),i=a[0],si=a[1],b=u(0),n=b[0],sn=b[1],c=u(false),del=c[0],sd=c[1];
+  ef(function(){
+    if(reduce)return;
+    var w=W[i];
+    var id=setTimeout(function(){
+      if(!del&&n<w.length)sn(n+1);else if(!del)sd(true);else if(n>0)sn(n-1);else{sd(false);si((i+1)%W.length)}
+    },!del&&n===w.length?1500:del?35:70);
+    return function(){clearTimeout(id)};
+  },[n,del,i]);
+  return html`<span>I’m a <b>${reduce?W[0]:W[i].slice(0,n)}</b><span class='caret'></span></span>`;
+}
+
+function Count(p){
+  var ref=rf(null),a=u(false),seen=a[0],b=u(0),val=b[0],setV=b[1];
+  ef(function(){
+    var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){a[1](true);o.disconnect()}},{threshold:.4});
+    o.observe(ref.current);return function(){o.disconnect()};
+  },[]);
+  ef(function(){
+    if(!seen)return;
+    if(reduce){setV(p.to);return}
+    var t0=performance.now(),raf;
+    (function f(t){var k=Math.min(1,(t-t0)/1200);setV(Math.round(p.to*(1-Math.pow(1-k,3))));if(k<1)raf=requestAnimationFrame(f)})(t0);
+    return function(){cancelAnimationFrame(raf)};
+  },[seen]);
+  return html`<div class='stat' ref=${ref}><strong>${val}</strong><span>${p.label}</span></div>`;
+}
+function Stats(){
+  return html`<div class='stats'>
+    <${Count} to=${3} label='Modules built at BEL'/>
+    <${Count} to=${3} label='User roles with access control'/>
+    <${Count} to=${4} label='Levels in the approval workflow'/>
+    <${Count} to=${1} label='Hackathon first prize'/>
+  </div>`;
+}
+
+var SK={Languages:['JavaScript','Python','Java','C','C++'],Frontend:['HTML','CSS','React.js'],Backend:['Node.js','Express.js','REST APIs'],Databases:['PostgreSQL','MongoDB','Prisma'],Tools:['Git','GitHub','Postman','Google Colab','MATLAB'],Concepts:['Data structures and algorithms','OOP']};
+function Skills(){
+  var s=u('All'),cat=s[0],keys=Object.keys(SK);
+  var items=cat==='All'?[].concat.apply([],keys.map(function(k){return SK[k]})):SK[cat];
+  return html`<div class='sk'>
+    <div class='tabs' role='tablist'>${['All'].concat(keys).map(function(k){return html`<button key=${k} role='tab' aria-selected=${k===cat} class=${k===cat?'tab on':'tab'} onClick=${function(){s[1](k)}}>${k}</button>`})}</div>
+    <div class='chips' key=${cat}>${items.map(function(t,i){return html`<i key=${t} style=${{animationDelay:i*45+'ms'}}>${t}</i>`})}</div>
+  </div>`;
+}
+
+var P=[
+ {t:'Sentiment Analysis on Product Reviews',m:'Major project, September 2025 to January 2026',d:'A MERN stack app that reads customer product reviews and classifies each one as positive, negative or neutral. I connected the frontend and backend so review text is processed and the results show on screen, and tested the workflow with 10 reviews.',k:['MongoDB','Express.js','React.js','Node.js']},
+ {t:'SAR Satellite Image Extraction and Change Detection',m:'Hackathon project, February 2025 to May 2025',d:'An API-driven workflow in Python and Google Earth Engine that pulls Sentinel-1 and CartoSat radar imagery through Google Colab and Bhoonidhi. MATLAB image processing then compares images over time to detect changes across land and infrastructure.',k:['Python','Google Earth Engine','Google Colab','MATLAB']}
+];
+function Proj(p){
+  function mv(ev){if(reduce)return;var c=ev.currentTarget,b=c.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width-.5,y=(ev.clientY-b.top)/b.height-.5;c.style.transform='perspective(800px) rotateY('+x*14+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)'}
+  function lv(ev){ev.currentTarget.style.transform=''}
+  return html`<article class='proj' onPointerMove=${mv} onPointerLeave=${lv}><h3>${p.t}</h3><p class='meta'>${p.m}</p><p>${p.d}</p><div class='chips tech'>${p.k.map(function(t){return html`<i key=${t}>${t}</i>`})}</div></article>`;
+}
+function Projects(){return P.map(function(p){return html`<${Proj} key=${p.t} ...${p}/>`})}
+
+function Fx(){
+  var s=u(0);
+  ef(function(){
+    var d=document.documentElement,g=document.getElementById('glow');
+    var f=function(){s[1](d.scrollTop/((d.scrollHeight-d.clientHeight)||1)*100)};
+    var m=function(ev){if(g){g.style.opacity=.22;g.style.transform='translate('+(ev.clientX-150)+'px,'+(ev.clientY-150)+'px)'}};
+    window.addEventListener('scroll',f,{passive:true});f();
+    if(!reduce)window.addEventListener('pointermove',m);
+    return function(){window.removeEventListener('scroll',f);window.removeEventListener('pointermove',m)};
+  },[]);
+  return html`<div><div class='bar' style=${{width:s[0]+'%'}}></div><div id='glow'></div></div>`;
+}
+
+mount('typed-root',Typed);mount('stats-root',Stats);mount('skills-root',Skills);mount('proj-root',Projects);mount('fx-root',Fx);
+})();
+</script>
+</body>
+</html>
